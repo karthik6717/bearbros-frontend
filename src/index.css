@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* BearBro's Co. Professional Color System - Brown & White Theme */
+    --background: 0 0% 100%;
+    --foreground: 15 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 15 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 15 25% 15%;
+
+    /* Primary Brown - Saddle Brown (#964B00) */
+    --primary: 15 100% 30%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 15 100% 45%;
+    --primary-dark: 15 100% 20%;
+
+    /* Secondary Browns */
+    --secondary: 30 25% 80%;
+    --secondary-foreground: 15 25% 15%;
+    --secondary-dark: 25 30% 55%;
+
+    /* Neutral Grays */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 15 15% 90%;
+    --accent-foreground: 15 25% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 15 100% 30%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+
+    /* Smooth Transitions */
+    --transition-all: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 15 25% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 15 25% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 15 25% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 15 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 15 20% 15%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 15 20% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 15 20% 15%;
+    --accent-foreground: 0 0% 90%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 15 20% 18%;
+    --input: 15 20% 15%;
+    --ring: 15 100% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Professional Button Variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary-dark transition-all duration-300;
+  }
+
+  .btn-premium {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground shadow-premium hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+
+  /* Professional Cards */
+  .card-premium {
+    @apply bg-card border border-border rounded-lg shadow-md hover:shadow-lg transition-all duration-300;
+  }
+
+  .product-card {
+    @apply bg-card border border-border rounded-lg overflow-hidden hover:shadow-premium transition-all duration-500 hover:-translate-y-1;
+  }
+
+  /* Navigation Styles */
+  .nav-link {
+    @apply text-foreground hover:text-primary transition-colors duration-200 relative;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Professional Typography */
+  .text-premium {
+    @apply text-foreground font-medium;
+  }
+
+  .text-hero {
+    @apply text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent;
+  }
+
+  /* Layout Utilities */
+  .container-premium {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Animations */
+  .animate-fade-up {
+    @apply animate-[fadeUp_0.6s_ease-out_forwards];
+  }
+
+  .animate-scale-in {
+    @apply animate-[scaleIn_0.3s_ease-out_forwards];
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px hsl(var(--primary) / 0.1);
+  }
+
+  .bg-premium-gradient {
+    background: var(--gradient-primary);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+}
+
+/* Professional Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
